@@ -1,0 +1,60 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ product.name }} - หลงขนามหวาน{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 5px;">
+        {% else %}
+            <div style="height: 400px; display: flex; align-items: center; justify-content: center; background-color: #ecf0f1; border-radius: 5px; color: #95a5a6;">
+                No Image Available
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h1 style="margin-bottom: 20px; color: #2c3e50;">{{ product.name }}</h1>
+        <p style="font-size: 2rem; font-weight: bold; color: #27ae60; margin-bottom: 20px;">฿{{ product.price }}</p>
+        
+        {% if product.description %}
+            <div style="margin-bottom: 20px;">
+                <h3>Description</h3>
+                <p style="color: #7f8c8d; line-height: 1.8;">{{ product.description|linebreaks }}</p>
+            </div>
+        {% endif %}
+
+        <div style="margin-bottom: 20px;">
+            <p><strong>Category:</strong> {{ product.category.name }}</p>
+            <p><strong>Available:</strong> {% if product.available %}Yes{% else %}No{% endif %}</p>
+        </div>
+
+        {% if product.available %}
+            <form action="{% url 'cart_add' product.id %}" method="post" style="margin-top: 30px;">
+                {% csrf_token %}
+                <div style="margin-bottom: 20px;">
+                    <label for="quantity" style="display: block; margin-bottom: 5px; font-weight: bold;">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" style="padding: 10px; width: 100px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <button type="submit" class="btn btn-success" style="padding: 15px 30px; font-size: 1.1rem;">
+                    Add to Cart
+                </button>
+            </form>
+        {% else %}
+            <p style="color: #e74c3c; font-weight: bold;">This product is currently unavailable.</p>
+        {% endif %}
+
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+            <a href="{% url 'product_list' %}" class="btn" style="background-color: #95a5a6;">← Back to Products</a>
+            {% if user.is_authenticated %}
+                {% if user.is_staff or user.is_superuser %}
+                    <a href="{% url 'product_edit' product.id %}" class="btn" style="background: #a8d5c8; color: #2a5f4a;">Edit Product</a>
+                    <a href="{% url 'product_delete' product.id %}" class="btn btn-danger">Delete Product</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

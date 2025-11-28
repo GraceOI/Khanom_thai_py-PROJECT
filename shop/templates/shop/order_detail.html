@@ -1,0 +1,68 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Order #{{ order.id }} - หลงขนามหวาน{% endblock %}
+
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 20px;">
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2>Order Items</h2>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <thead>
+                <tr style="background-color: #2c3e50; color: white;">
+                    <th style="padding: 15px; text-align: left;">Product</th>
+                    <th style="padding: 15px; text-align: right;">Quantity</th>
+                    <th style="padding: 15px; text-align: right;">Price</th>
+                    <th style="padding: 15px; text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 15px;">
+                            <strong>{{ item.product.name }}</strong>
+                        </td>
+                        <td style="padding: 15px; text-align: right;">{{ item.quantity }}</td>
+                        <td style="padding: 15px; text-align: right;">฿{{ item.price }}</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold;">฿{{ item.get_cost }}</td>
+                    </tr>
+                {% endfor %}
+                <tr style="background-color: #ecf0f1; font-weight: bold;">
+                    <td colspan="3" style="padding: 15px; text-align: right;">Total:</td>
+                    <td style="padding: 15px; text-align: right; font-size: 1.2rem; color: #27ae60;">฿{{ order.get_total_cost }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div>
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;">
+            <h2>Order Information</h2>
+            <div style="margin-top: 15px;">
+                <p><strong>Order Date:</strong><br>{{ order.created_at|date:"F d, Y g:i A" }}</p>
+                <p style="margin-top: 10px;"><strong>Status:</strong><br>
+                    <span style="padding: 5px 15px; border-radius: 20px; background-color: {% if order.paid %}#27ae60{% else %}#e74c3c{% endif %}; color: white; font-size: 0.9rem;">
+                        {% if order.paid %}Paid{% else %}Pending{% endif %}
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h2>Shipping Address</h2>
+            <div style="margin-top: 15px;">
+                <p>{{ order.first_name }} {{ order.last_name }}</p>
+                <p>{{ order.address }}</p>
+                <p>{{ order.city }}, {{ order.postal_code }}</p>
+                <p style="margin-top: 10px;"><strong>Email:</strong> {{ order.email }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'order_list' %}" class="btn" style="background-color: #95a5a6;">← Back to Orders</a>
+</div>
+{% endblock %}
+

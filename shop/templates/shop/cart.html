@@ -1,0 +1,63 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Shopping Cart - หลงขนมไทย{% endblock %}
+
+{% block content %}
+<h1>Your Shopping Cart</h1>
+
+{% if cart %}
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background-color: #2c3e50; color: white;">
+                <th style="padding: 15px; text-align: left;">Product</th>
+                <th style="padding: 15px; text-align: left;">Quantity</th>
+                <th style="padding: 15px; text-align: right;">Price</th>
+                <th style="padding: 15px; text-align: right;">Total</th>
+                <th style="padding: 15px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+                {% with product=item.product %}
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 15px;">
+                            <a href="{{ product.get_absolute_url }}" style="color: #2c3e50; text-decoration: none; font-weight: bold;">
+                                {{ product.name }}
+                            </a>
+                        </td>
+                        <td style="padding: 15px;">{{ item.quantity }}</td>
+                        <td style="padding: 15px; text-align: right;">฿{{ item.price }}</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold;">฿{{ item.total_price }}</td>
+                        <td style="padding: 15px; text-align: right;">
+                            <form action="{% url 'cart_remove' product.id %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger" style="padding: 5px 15px;">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endwith %}
+            {% endfor %}
+            <tr style="background-color: #ecf0f1; font-weight: bold;">
+                <td colspan="3" style="padding: 15px; text-align: right;">Total:</td>
+                <td style="padding: 15px; text-align: right; font-size: 1.2rem; color: #27ae60;">฿{{ cart.get_total_price }}</td>
+                <td style="padding: 15px;"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 30px; display: flex; gap: 15px;">
+        <a href="{% url 'product_list' %}" class="btn" style="background-color: #95a5a6;">Continue Shopping</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'order_create' %}" class="btn btn-success" style="padding: 15px 30px; font-size: 1.1rem;">Proceed to Checkout</a>
+        {% else %}
+            <a href="{% url 'login' %}?next={% url 'order_create' %}" class="btn btn-success" style="padding: 15px 30px; font-size: 1.1rem;">Login to Checkout</a>
+        {% endif %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 40px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 20px;">
+        <p style="font-size: 1.2rem; color: #7f8c8d; margin-bottom: 20px;">Your cart is empty.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-success">Start Shopping</a>
+    </div>
+{% endif %}
+{% endblock %}
+

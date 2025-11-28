@@ -1,0 +1,46 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Order Success - หลงขนามหวาน{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 20px; max-width: 700px; margin-left: auto; margin-right: auto;">
+    <div style="font-size: 4rem; margin-bottom: 20px;">✓</div>
+    <h1 style="color: #27ae60; margin-bottom: 20px;">Order Placed Successfully!</h1>
+    <p style="font-size: 1.1rem; color: #7f8c8d; margin-bottom: 20px;">
+        Thank you for your order. Your order number is <strong style="color: #2c3e50;">#{{ order.id }}</strong>.
+    </p>
+    <p style="margin-bottom: 30px;">
+        We've sent a confirmation email to <strong>{{ order.email }}</strong>.
+    </p>
+    
+    <!-- Payment QR Code Section -->
+    {% if not order.paid %}
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #ecf0f1;">
+        <h2 style="color: #2a5f4a; margin-bottom: 15px; font-size: 1.5rem;">กรุณาชำระเงิน</h2>
+        <p style="color: #6b7280; font-size: 1rem; margin-bottom: 20px;">
+            กรุณาสแกน QR Code ด้านล่างเพื่อชำระเงินจำนวน <strong style="color: #27ae60; font-size: 1.2rem;">฿{{ order.get_total_cost }}</strong>
+        </p>
+        <p style="color: #e74c3c; font-size: 0.95rem; margin-bottom: 25px; font-weight: 600;">
+            ⚠️ โปรดชำระเงินให้เรียบร้อยก่อนการจัดส่ง
+        </p>
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; display: inline-block; border: 2px solid #e0e0e0;">
+            <img src="/media/payment/qr_code.jpg" alt="QR Code Payment" style="max-width: 350px; width: 100%; height: auto; border-radius: 8px;">
+        </div>
+        <p style="color: #6b7280; font-size: 0.9rem; margin-top: 20px;">
+            หลังจากชำระเงินแล้ว ทางเราจะตรวจสอบและจัดส่งสินค้าให้คุณต่อไป
+        </p>
+    </div>
+    {% else %}
+    <div style="margin-top: 30px; padding: 20px; background: #d4ede4; border-radius: 8px; border: 1px solid #a8d5c8;">
+        <p style="color: #155724; font-size: 1.1rem; font-weight: 600;">✓ ชำระเงินเรียบร้อยแล้ว</p>
+        <p style="color: #155724; font-size: 0.95rem; margin-top: 10px;">สินค้ากำลังถูกจัดส่งให้คุณ</p>
+    </div>
+    {% endif %}
+    
+    <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <a href="{% url 'order_detail' order.id %}" class="btn btn-success">View Order Details</a>
+        <a href="{% url 'product_list' %}" class="btn">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}
+

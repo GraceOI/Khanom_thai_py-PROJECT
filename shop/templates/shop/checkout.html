@@ -1,0 +1,165 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Checkout - หลงขนามหวาน{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2>Order Summary</h2>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            {% for item in cart %}
+                {% with product=item.product %}
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 10px;">{{ product.name }}</td>
+                        <td style="padding: 10px; text-align: right;">{{ item.quantity }} x ฿{{ item.price }}</td>
+                        <td style="padding: 10px; text-align: right; font-weight: bold;">฿{{ item.total_price }}</td>
+                    </tr>
+                {% endwith %}
+            {% endfor %}
+            <tr style="background-color: #ecf0f1; font-weight: bold;">
+                <td colspan="2" style="padding: 10px;">Total:</td>
+                <td style="padding: 10px; text-align: right; font-size: 1.2rem; color: #27ae60;">฿{{ cart.get_total_price }}</td>
+            </tr>
+        </table>
+        
+        <!-- QR Code Payment Section -->
+        <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #ecf0f1;">
+            <h3 style="color: #2a5f4a; margin-bottom: 15px; font-size: 1.3rem;">ชำระเงินด้วย QR Code</h3>
+            <p style="color: #6b7280; font-size: 0.95rem; margin-bottom: 20px;">
+                กรุณาสแกน QR Code เพื่อชำระเงินก่อนที่จะยืนยันการสั่งซื้อ
+            </p>
+            <div style="text-align: center; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                <img src="/media/payment/qr_code.jpg" alt="QR Code Payment" style="max-width: 300px; width: 100%; height: auto; border-radius: 8px; border: 2px solid #e0e0e0;">
+            </div>
+            <p style="color: #e74c3c; font-size: 0.9rem; font-weight: 600; text-align: center; margin-top: 15px;">
+                ⚠️ โปรดชำระเงินให้เรียบร้อยก่อนกดปุ่ม Place Order
+            </p>
+        </div>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2>Shipping Information</h2>
+        <form method="post" style="margin-top: 20px;">
+            {% csrf_token %}
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.first_name.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">First Name:</label>
+                {{ form.first_name }}
+                {% if form.first_name.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.first_name.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.last_name.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Last Name:</label>
+                {{ form.last_name }}
+                {% if form.last_name.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.last_name.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.email.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.address.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Address:</label>
+                {{ form.address }}
+                {% if form.address.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.address.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.postal_code.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Postal Code:</label>
+                {{ form.postal_code }}
+                {% if form.postal_code.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.postal_code.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="{{ form.city.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">City:</label>
+                {{ form.city }}
+                {% if form.city.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9rem;">{{ form.city.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Payment Confirmation Checkbox -->
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ecf0f1;">
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; border: 2px solid #ffc107; margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; cursor: pointer; font-weight: 600; color: #856404;">
+                        <input type="checkbox" name="payment_confirmed" id="id_payment_confirmed" required style="width: 20px; height: 20px; margin-right: 10px; cursor: pointer;">
+                        <span style="font-size: 1rem;">ยืนยันว่าชำระเงินแล้วผ่าน QR Code ด้านบน</span>
+                    </label>
+                    {% if form.payment_confirmed.errors %}
+                        <div style="color: #e74c3c; font-size: 0.9rem; margin-top: 10px;">{{ form.payment_confirmed.errors }}</div>
+                    {% endif %}
+                    <p style="color: #856404; font-size: 0.9rem; margin-top: 10px; margin-left: 30px;">
+                        ⚠️ กรุณาสแกน QR Code และชำระเงินให้เรียบร้อยก่อนเช็ค box นี้
+                    </p>
+                </div>
+            </div>
+            
+            <button type="submit" id="placeOrderBtn" class="btn btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px;" disabled>Place Order</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="email"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        min-height: 80px;
+        resize: vertical;
+    }
+    #id_payment_confirmed {
+        cursor: pointer;
+    }
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed !important;
+    }
+</style>
+
+<script>
+    // ป้องกันการสั่งซื้อถ้ายังไม่ยืนยันการชำระเงิน
+    document.addEventListener('DOMContentLoaded', function() {
+        const paymentCheckbox = document.getElementById('id_payment_confirmed');
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        
+        // เปิด/ปิดปุ่ม Place Order ตาม checkbox
+        paymentCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                placeOrderBtn.disabled = false;
+                placeOrderBtn.style.opacity = '1';
+            } else {
+                placeOrderBtn.disabled = true;
+                placeOrderBtn.style.opacity = '0.5';
+            }
+        });
+        
+        // ป้องกันการส่งฟอร์มถ้ายังไม่เช็ค
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            if (!paymentCheckbox.checked) {
+                e.preventDefault();
+                alert('⚠️ กรุณายืนยันว่าชำระเงินแล้วก่อนสั่งซื้อ\nโปรดสแกน QR Code และชำระเงินก่อนเช็ค box ยืนยันการชำระเงิน');
+                return false;
+            }
+        });
+    });
+</script>
+{% endblock %}
+

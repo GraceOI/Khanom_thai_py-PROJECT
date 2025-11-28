@@ -1,0 +1,331 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}Home - หลงขนมไทย{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        padding: 80px 40px;
+        text-align: center;
+        border-radius: 32px;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffe0f1 0%, #fff5d2 50%, #dffff1 100%);
+        box-shadow: 0 35px 70px rgba(255, 178, 188, 0.35);
+    }
+    .hero-section::after,
+    .hero-section::before {
+        content: "✦";
+        position: absolute;
+        font-size: 4rem;
+        color: rgba(255, 255, 255, 0.4);
+        animation: bounce 6s ease-in-out infinite;
+    }
+    .hero-section::after {
+        top: 20px;
+        right: 40px;
+    }
+    .hero-section::before {
+        bottom: 10px;
+        left: 30px;
+    }
+    .hero-section h1 {
+        font-size: 3.2rem;
+        color: #a94442;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+    .hero-section p {
+        font-size: 1.25rem;
+        color: #6e5c5c;
+        max-width: 720px;
+        margin: 0 auto;
+        line-height: 1.9;
+    }
+    .floating-emojis {
+        display: flex;
+        justify-content: center;
+        font-size: 2.2rem;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+    .instructions-section {
+        margin: 60px 0;
+    }
+    .instructions-section h2 {
+        font-size: 2.5rem;
+        color: #b44e4a;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+    .instructions-section p.section-subtitle {
+        text-align: center;
+        color: #7c6969;
+        margin-bottom: 45px;
+    }
+    .instruction-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    .instruction-step {
+        padding: 30px;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 25px 55px rgba(255, 160, 176, 0.25);
+        text-align: center;
+        transition: transform 0.35s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .instruction-step:hover {
+        transform: translateY(-10px) rotate(-1deg);
+    }
+    .instruction-step::after {
+        content: attr(data-emoji);
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        font-size: 2rem;
+        opacity: 0.7;
+    }
+    .step-number {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        background: #ffe1e9;
+        display: grid;
+        place-items: center;
+        font-size: 1.4rem;
+        margin: 0 auto 18px;
+        font-weight: 600;
+        color: #b44e4a;
+    }
+    .instruction-step h3 {
+        font-size: 1.35rem;
+        color: #b44e4a;
+        margin-bottom: 14px;
+        font-weight: 600;
+    }
+    .instruction-step p {
+        font-size: 1rem;
+        color: #6e5c5c;
+        line-height: 1.7;
+    }
+    .cta-section {
+        text-align: center;
+        padding: 60px 40px;
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 25px 60px rgba(255, 194, 194, 0.3);
+        margin-top: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    .cta-section::after {
+        content: "🍮";
+        position: absolute;
+        font-size: 4rem;
+        bottom: 12px;
+        right: 20px;
+        opacity: 0.3;
+    }
+    .cta-section h2 {
+        font-size: 2.5rem;
+        color: #b44e4a;
+        margin-bottom: 16px;
+        font-weight: 700;
+    }
+    .cta-section p {
+        font-size: 1.2rem;
+        color: #6e5c5c;
+        margin-bottom: 35px;
+    }
+    .cta-buttons {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .btn-large {
+        padding: 18px 36px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+    .btn-large:hover {
+        transform: translateY(-4px);
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="floating-emojis">🍡 🍮 🍨 🍧</div>
+    {% if CURRENT_LANGUAGE == 'en' %}
+        <h1>Welcome to หลงขนมไทย ✨</h1>
+        <p>Your online home for sweet Thai desserts—shop your favorites anytime, anywhere.</p>
+    {% else %}
+        <h1>ยินดีต้อนรับสู่ หลงขนมไทย ✨</h1>
+        <p>ร้านขนมไทยออนไลน์ที่รวมความหวานและความน่ารักเอาไว้ให้คุณ เลือกช้อปขนมไทยสุดโปรดได้ง่าย ๆ สั่งได้ทุกที่ทุกเวลา</p>
+    {% endif %}
+</div>
+
+<div class="instructions-section">
+    {% if CURRENT_LANGUAGE == 'en' %}
+        <h2>How It Works</h2>
+        <p class="section-subtitle">Follow these steps and dive into Thai sweets 🍭</p>
+    {% else %}
+        <h2>วิธีการใช้งาน</h2>
+        <p class="section-subtitle">ตามขั้นตอนนี้แล้วไปสนุกกับขนมไทยกันเถอะ 🍭</p>
+    {% endif %}
+    <div class="instruction-steps">
+        <div class="instruction-step" data-emoji="📱">
+            <div class="step-number">STEP 01</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Sign in</h3>
+                <p>Click Login or Register to access your account or create a new one.</p>
+            {% else %}
+                <h3>เข้าสู่ระบบ</h3>
+                <p>คลิกที่ปุ่ม Login หรือ Register เพื่อเข้าสู่ระบบหรือสร้างบัญชีใหม่</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="🛍️">
+            <div class="step-number">STEP 02</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Browse products</h3>
+                <p>Open Products to explore the full catalog and pick your favorite treats.</p>
+            {% else %}
+                <h3>เลือกสินค้า</h3>
+                <p>คลิกที่ปุ่ม Products เพื่อดูสินค้าทั้งหมด เลือกขนมไทยที่คุณต้องการ</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="🛒">
+            <div class="step-number">STEP 03</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Add to cart</h3>
+                <p>Open the product page for details, then press Add to Cart.</p>
+            {% else %}
+                <h3>เพิ่มลงตะกร้า</h3>
+                <p>คลิกที่ปุ่ม View เพื่อดูรายละเอียดสินค้า และคลิก Add to Cart เพื่อเพิ่มลงตะกร้า</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="📝">
+            <div class="step-number">STEP 04</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Enter shipping</h3>
+                <p>Go to Cart, hit Checkout, and fill in your delivery information.</p>
+            {% else %}
+                <h3>กรอกข้อมูลการจัดส่ง</h3>
+                <p>ไปที่หน้า Cart และคลิก Checkout เพื่อกรอกข้อมูลการจัดส่งและยืนยันการสั่งซื้อ</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="✅">
+            <div class="step-number">STEP 05</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Confirm order</h3>
+                <p>Review the details and place your order to receive a tracking ID.</p>
+            {% else %}
+                <h3>ยืนยันการสั่งซื้อ</h3>
+                <p>ตรวจสอบข้อมูลและยืนยันการสั่งซื้อ คุณจะได้รับหมายเลขออเดอร์เพื่อติดตาม</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="🚚">
+            <div class="step-number">STEP 06</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Receive delivery</h3>
+                <p>Your goodies will be shipped to the address provided within the stated timeframe.</p>
+            {% else %}
+                <h3>รอรับสินค้า</h3>
+                <p>สินค้าจะถูกจัดส่งไปยังที่อยู่ที่คุณระบุ ตามระยะเวลาการจัดส่ง</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="instructions-section">
+    {% if CURRENT_LANGUAGE == 'en' %}
+        <h2>Ordering Guide</h2>
+        <p class="section-subtitle">Just a few clicks and your dessert box is on the way 🎁</p>
+    {% else %}
+        <h2>วิธีการสั่งซื้อ</h2>
+        <p class="section-subtitle">ง่าย ๆ แค่ไม่กี่คลิก ก็พร้อมเปิดกล่องของอร่อยแล้ว 🎁</p>
+    {% endif %}
+    <div class="instruction-steps">
+        <div class="instruction-step" data-emoji="🔍">
+            <div class="step-number">STEP 01</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Search & pick</h3>
+                <p>Use search or browse by category to find the desserts you crave.</p>
+            {% else %}
+                <h3>ค้นหาและเลือก</h3>
+                <p>ใช้ช่องค้นหาหรือเลือกตามหมวดหมู่ เพื่อค้นหาขนมไทยที่คุณต้องการ</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="👁️">
+            <div class="step-number">STEP 02</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>View details</h3>
+                <p>Open each item to read the description, see pricing, and browse photos.</p>
+            {% else %}
+                <h3>ดูรายละเอียด</h3>
+                <p>คลิกที่สินค้าเพื่อดูรายละเอียด รายการ ราคา และรูปภาพ</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="➕">
+            <div class="step-number">STEP 03</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Add items</h3>
+                <p>Select the quantity you need and press Add to Cart.</p>
+            {% else %}
+                <h3>เพิ่มลงตะกร้า</h3>
+                <p>เลือกจำนวนที่ต้องการและคลิก Add to Cart เพื่อเพิ่มสินค้าลงตะกร้า</p>
+            {% endif %}
+        </div>
+        <div class="instruction-step" data-emoji="💳">
+            <div class="step-number">STEP 04</div>
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <h3>Checkout</h3>
+                <p>Review your cart, enter shipping details, and confirm the payment.</p>
+            {% else %}
+                <h3>ชำระเงิน</h3>
+                <p>ตรวจสอบสินค้าในตะกร้า กรอกข้อมูลการจัดส่ง และยืนยันการสั่งซื้อ</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    {% if CURRENT_LANGUAGE == 'en' %}
+        <h2>Ready for something sweet? 🍬</h2>
+        <p>From Khanom Krok to Thong Yip, your favorite Thai desserts are waiting.</p>
+    {% else %}
+        <h2>พร้อมช้อปความหวานแล้วหรือยัง? 🍬</h2>
+        <p>มีทั้งขนมครก ข้าวเหนียวสังขยา ทองหยิบ และอีกเพียบ รอให้คุณมาลอง</p>
+    {% endif %}
+    <div class="cta-buttons">
+        <!-- <a href="{% url 'product_list' %}" class="btn btn-success btn-large">ไปเลือกขนมกันเลย</a> -->
+        {% if not user.is_authenticated %}
+            {% if CURRENT_LANGUAGE == 'en' %}
+                <a href="{% url 'login' %}" class="btn btn-large">Sign in 🍥</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-large">เข้าสู่ระบบ 🍥</a>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

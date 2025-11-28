@@ -1,0 +1,123 @@
+{% extends "shop/base.html" %}
+
+{% block title %}My Orders - หลงขนามหวาน{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-page {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    .order-header {
+        text-align: center;
+    }
+    .order-header h1 {
+        font-size: 2.3rem;
+        margin-bottom: 10px;
+    }
+    .order-header p {
+        color: #7c6969;
+    }
+    .order-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    .order-card {
+        padding: 28px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 25px 60px rgba(255, 191, 191, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    .order-card::after {
+        content: "🍬";
+        position: absolute;
+        font-size: 3rem;
+        opacity: 0.15;
+        bottom: 12px;
+        right: 20px;
+    }
+    .order-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 18px;
+    }
+    .order-meta span {
+        color: #7c6969;
+        font-size: 0.95rem;
+    }
+    .order-total {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #b44e4a;
+    }
+    .order-details {
+        border-top: 1px dashed rgba(180, 78, 74, 0.2);
+        margin: 18px 0;
+        padding-top: 18px;
+        color: #6e5c5c;
+        font-size: 0.95rem;
+    }
+    .order-details p {
+        margin-bottom: 6px;
+    }
+    .order-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .status-pill {
+        box-shadow: none;
+    }
+    .empty-orders {
+        margin-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-page">
+    <div class="order-header">
+        <p class="emoji-heading">หวานๆ รออยู่</p>
+        <h1>My Sweet Orders 🍰</h1>
+        <p>ติดตามสถานะการสั่งซื้อขนมไทยสุดโปรดของคุณได้ที่นี่</p>
+    </div>
+
+    {% if orders %}
+        <div class="order-grid">
+            {% for order in orders %}
+                <div class="order-card">
+                    <div class="order-meta">
+                        <h3>Order #{{ order.id }}</h3>
+                        <span>📅 {{ order.created_at|date:"d M Y - H:i" }}</span>
+                    </div>
+                    <div class="order-actions">
+                        <div class="order-total">฿{{ order.get_total_cost }}</div>
+                        <div class="status-pill {% if order.paid %}success{% else %}pending{% endif %}">
+                            {% if order.paid %}🍀 ชำระแล้ว{% else %}⏳ รอชำระ{% endif %}
+                        </div>
+                    </div>
+                    <div class="order-details">
+                        <p>👤 {{ order.first_name }} {{ order.last_name }}</p>
+                        <p>📍 {{ order.address }}, {{ order.city }} {{ order.postal_code }}</p>
+                    </div>
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-success">ดูรายละเอียด</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state empty-orders">
+            <p style="font-size: 1.2rem; margin-bottom: 15px;">ยังไม่มีออเดอร์ในตะกร้าหวาน ๆ ของคุณเลย 🍯</p>
+            <a href="{% url 'product_list' %}" class="btn btn-success">เริ่มช้อปตอนนี้</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
